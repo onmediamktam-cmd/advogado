@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Ricardo Monteiro — Advogado Criminalista | São Paulo</title>
+  <meta name="description" content="Advogado criminalista especializado na defesa dos seus direitos. Atuação em delegacias, processos criminais, tribunais superiores. Consulte agora." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Tokens ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0d0d0b;
+      --bg-2:        #141410;
+      --bg-3:        #1a1a15;
+      --gold:        #c9872a;
+      --gold-light:  #e6a832;
+      --gold-dark:   #a06820;
+      --white:       #f5f0e8;
+      --white-dim:   rgba(245,240,232,.65);
+      --white-faint: rgba(245,240,232,.20);
+      --border:      rgba(201,135,42,.18);
+      --border-hover:rgba(201,135,42,.45);
+      --font-head:   'EB Garamond', Georgia, serif;
+      --font-body:   'Lato', system-ui, sans-serif;
+      --transition:  220ms ease;
+      --radius:      6px;
+      --max-w:       1160px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* ─── Utilities ──────────────────────────────────── */
+    .container { width: min(var(--max-w), 100% - 48px); margin-inline: auto; }
+    .gold { color: var(--gold-light); }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: .35em 1em;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55em;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0d0d0b;
+      padding: .85em 2em;
+      box-shadow: 0 4px 24px rgba(201,135,42,.30);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(230,168,50,.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      padding: .85em 2em;
+      border: 1px solid var(--border-hover);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── Nav ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; inset-inline: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      background: rgba(13,13,11,.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: padding var(--transition);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .logo-text span {
+      font-family: var(--font-body);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta { margin-left: .5rem; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 65px; inset-inline: 0;
+      background: rgba(13,13,11,.97);
+      backdrop-filter: blur(14px);
+      padding: 1.5rem 24px 2rem;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold-light); }
+
+    /* ─── Hero ───────────────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,135,42,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,135,42,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+    .hero-eyebrow span {
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.18;
+      margin-bottom: 1.25rem;
+      color: var(--white);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--white-dim);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-trust-icon { color: var(--gold); width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-trust span {
+      font-size: .8rem;
+      color: var(--white-dim);
+      letter-spacing: .04em;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+    }
+    .hero-image-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--bg-3) 0%, var(--bg-2) 100%);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .hero-image-accent {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 180px; height: 180px;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      opacity: .15;
+    }
+    .hero-image-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1e1c15 0%, #0d0d0b 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .hero-image-placeholder img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      object-fit: contain;
+      object-position: bottom;
+      filter: drop-shadow(0 0 40px rgba(201,135,42,.12));
+    }
+    .hero-badge {
+      position: absolute;
+      top: 2rem; right: -1.5rem;
+      background: var(--bg-2);
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+      min-width: 140px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .hero-badge strong {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .hero-badge span {
+      font-size: .72rem;
+      color: var(--white-dim);
+      letter-spacing: .04em;
+    }
+    .hero-badge-2 {
+      position: absolute;
+      bottom: 3rem; left: -1.5rem;
+      background: var(--gold);
+      border-radius: 8px;
+      padding: .9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      box-shadow: 0 8px 24px rgba(201,135,42,.3);
+    }
+    .hero-badge-2 svg { color: #0d0d0b; width: 20px; height: 20px; }
+    .hero-badge-2 div { display: flex; flex-direction: column; gap: .1rem; }
+    .hero-badge-2 strong { font-size: .78rem; font-weight: 700; color: #0d0d0b; line-height: 1.2; }
+    .hero-badge-2 span { font-size: .65rem; color: rgba(13,13,11,.7); }
+
+    /* Decorative leaf */
+    .leaf {
+      position: absolute;
+      pointer-events: none;
+      opacity: .55;
+      z-index: 2;
+    }
+    .leaf-1 { top: 18%; right: -3%; width: 130px; transform: rotate(-20deg); }
+    .leaf-2 { bottom: 12%; left: -4%; width: 100px; transform: rotate(140deg); }
+
+    /* ─── Section shared ─────────────────────────────── */
+    section { padding: 6rem 0; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: .6rem;
+    }
+    .section-header p {
+      font-size: 1rem;
+      color: var(--white-dim);
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    /* ─── Areas ──────────────────────────────────────── */
+    .areas { background: var(--bg-2); }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .area-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .area-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,135,42,.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .area-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .area-card:hover::after { opacity: 1; }
+    .area-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,135,42,.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--gold);
+      transition: background var(--transition);
+    }
+    .area-card:hover .area-icon { background: rgba(201,135,42,.22); }
+    .area-icon svg { width: 24px; height: 24px; }
+    .area-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: .6rem;
+      color: var(--white);
+    }
+    .area-card p {
+      font-size: .88rem;
+      color: var(--white-dim);
+      line-height: 1.65;
+    }
+    .areas-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* ─── About ──────────────────────────────────────── */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1e1c15 0%, #0d0d0b 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .about-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(13,13,11,.75) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .about-image-accent {
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 100%; height: 100%;
+      border: 2px solid rgba(201,135,42,.2);
+      border-radius: 12px;
+      z-index: -1;
+    }
+    .about-frame-gold {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: linear-gradient(135deg, rgba(201,135,42,.92) 0%, rgba(140,90,20,.92) 100%);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      backdrop-filter: blur(4px);
+    }
+    .about-frame-gold strong {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0d0d0b;
+    }
+    .about-frame-gold span {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(13,13,11,.65);
+    }
+    .about-sub { font-size: .8rem; color: rgba(13,13,11,.55); margin-top: .15rem; }
+
+    .about-content .tag { margin-bottom: 1rem; }
+    .about-content h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: 1.25rem;
+    }
+    .about-content p {
+      font-size: .95rem;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .stat {
+      text-align: center;
+      padding: 1.25rem .75rem;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color var(--transition);
+    }
+    .stat:hover { border-color: var(--border-hover); }
+    .stat strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+    .stat span {
+      display: block;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: .35rem;
+    }
+
+    /* ─── Divider ────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+      margin: 0;
+    }
+
+    /* ─── Contact ────────────────────────────────────── */
+    .contact { background: var(--bg-2); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      font-size: .95rem;
+      color: var(--white-dim);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .contact-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 55%, #1e1508 0%, #0d0d0b 70%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 60px rgba(0,0,0,.5);
+    }
+    .contact-image img {
+      width: 65%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(201,135,42,.35)) sepia(1) saturate(1.8) brightness(.85);
+    }
+
+    /* Form */
+    .form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+    .form-group label span { color: var(--gold); margin-left: .2em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,240,232,.25); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,135,42,.12);
+    }
+    .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23c9872a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--bg-3); }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      justify-content: center;
+      font-size: .9rem;
+      margin-top: .5rem;
+    }
+
+    /* ─── Footer ─────────────────────────────────────── */
+    footer {
+      background: #080807;
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand p {
+      font-size: .88rem;
+      color: var(--white-dim);
+      margin-top: 1rem;
+      max-width: 280px;
+      line-height: 1.65;
+    }
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: .6rem; list-style: none; }
+    .footer-links a {
+      font-size: .88rem;
+      color: var(--white-dim);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-contact { display: flex; flex-direction: column; gap: .75rem; }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .footer-contact-item svg {
+      width: 16px; height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: .2rem;
+    }
+    .footer-contact-item span { font-size: .85rem; color: var(--white-dim); line-height: 1.5; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .footer-bottom p { font-size: .78rem; color: rgba(245,240,232,.35); }
+    .social-links { display: flex; gap: .75rem; }
+    .social-link {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white-dim);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .social-link svg { width: 14px; height: 14px; }
+
+    /* ─── Float Dividers ─────────────────────────────── */
+    .float-divider {
+      position: relative;
+      height: 0;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .fi {
+      position: absolute;
+      color: var(--gold);
+    }
+    .fi svg, .fi span { display: block; }
+    @keyframes fiA {
+      0%,100% { transform: translateY(0)   rotate(-2deg); }
+      50%     { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes fiB {
+      0%,100% { transform: translateY(0)   rotate(2deg); }
+      50%     { transform: translateY(-9px) rotate(-3deg); }
+    }
+    @keyframes fiC {
+      0%,100% { transform: translateY(4px)  rotate(1deg); }
+      50%     { transform: translateY(-11px) rotate(-1deg); }
+    }
+    @keyframes fiD {
+      0%,100% { transform: translateY(0)    rotate(0deg); }
+      60%     { transform: translateY(-18px) rotate(-4deg); }
+    }
+
+    /* ─── Diferenciais Section ───────────────────────── */
+    .diferenciais { background: var(--bg); }
+    .dif-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+    .dif-visual {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dif-glow {
+      position: absolute;
+      bottom: 5%; left: 50%;
+      transform: translateX(-50%);
+      width: 72%; height: 48%;
+      background: radial-gradient(ellipse, rgba(201,135,42,.22) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(24px);
+    }
+    .dif-shadow-el {
+      position: absolute;
+      bottom: 2%; left: 50%;
+      transform: translateX(-50%);
+      width: 52%; height: 18px;
+      background: rgba(0,0,0,.5);
+      border-radius: 50%;
+      filter: blur(12px);
+    }
+    .dif-visual > img {
+      position: relative;
+      z-index: 1;
+      width: 76%;
+      max-width: 340px;
+      filter: drop-shadow(0 30px 48px rgba(201,135,42,.22)) drop-shadow(0 8px 20px rgba(0,0,0,.55));
+      animation: gavelFloat 5.5s ease-in-out infinite;
+    }
+    @keyframes gavelFloat {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50%     { transform: translateY(-18px) rotate(1.5deg); }
+    }
+    .dif-content h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: .6rem;
+    }
+    .dif-content > p {
+      font-size: .95rem;
+      color: var(--white-dim);
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+    .dif-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+    .dif-item {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.05rem .95rem;
+      display: flex;
+      gap: .8rem;
+      align-items: flex-start;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dif-item:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .dif-icon {
+      width: 36px; height: 36px;
+      flex-shrink: 0;
+      background: rgba(201,135,42,.12);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      transition: background var(--transition);
+    }
+    .dif-item:hover .dif-icon { background: rgba(201,135,42,.22); }
+    .dif-icon svg { width: 17px; height: 17px; }
+    .dif-item h4 { font-size: .86rem; font-weight: 700; margin-bottom: .18rem; color: var(--white); line-height: 1.3; }
+    .dif-item p  { font-size: .76rem; color: var(--white-dim); line-height: 1.5; }
+
+    /* ─── Animations ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp .65s ease forwards; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .22s; }
+    .delay-3 { animation-delay: .34s; }
+    .delay-4 { animation-delay: .46s; }
+    .delay-5 { animation-delay: .58s; }
+
+    /* ─── Responsive ─────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 100px;
+        min-height: unset;
+        padding-bottom: 4rem;
+      }
+      .hero-eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-trust { justify-content: center; }
+      .hero p { margin-inline: auto; }
+      .hero-visual { margin-top: 2rem; }
+      .hero-badge { right: 0; }
+      .hero-badge-2 { left: 0; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { max-width: 380px; margin-inline: auto; }
+      .dif-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .dif-visual { min-height: 260px; order: -1; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .fi { opacity: .035 !important; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-image { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .areas-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<nav role="navigation" aria-label="Navegação principal">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="Dr. Ricardo Monteiro — página inicial">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="8" y1="20" x2="32" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M13 13.5 Q20 10 27 13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M13 26.5 Q20 30 27 26.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="logo-text">
+          <strong>Ricardo Monteiro</strong>
+          <span>Advocacia Criminal</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <a href="https://wa.me/5511999999999" class="btn btn-primary nav-cta" aria-label="Falar com o advogado pelo WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.097.542 4.073 1.491 5.793L0 24l6.36-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.791 9.791 0 01-4.988-1.364l-.357-.212-3.778.872.936-3.676-.233-.378A9.78 9.78 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+        Falar com Advogado
+      </a>
+
+      <button class="hamburger" aria-label="Abrir menu" aria-expanded="false" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menu mobile">
+  <a href="#areas" onclick="closeMobile()">Áreas de Atuação</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre o Dr. Ricardo</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+  <a href="https://wa.me/5511999999999" class="btn btn-primary" style="margin-top:.5rem;justify-content:center">Falar com Advogado</a>
+</div>
+
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<main>
+<section class="hero container" aria-labelledby="hero-heading">
+
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">
+      <div class="hero-eyebrow-line"></div>
+      <span>Direito Penal · São Paulo</span>
+    </div>
+
+    <h1 id="hero-heading" class="fade-up delay-1">
+      Seu Direito Tem<br/>
+      Defesa. <span class="gold">Conte com<br/>Quem Conhece a Lei.</span>
+    </h1>
+
+    <p class="fade-up delay-2">
+      Dr. Ricardo Monteiro, advogado criminalista com mais de 15 anos de experiência
+      defendendo seus direitos em delegacias, processos penais e tribunais superiores.
+      Atuação técnica, estratégica e humana.
+    </p>
+
+    <div class="hero-actions fade-up delay-3">
+      <a href="https://wa.me/5511999999999" class="btn btn-primary" aria-label="Falar com o advogado">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.097.542 4.073 1.491 5.793L0 24l6.36-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.791 9.791 0 01-4.988-1.364l-.357-.212-3.778.872.936-3.676-.233-.378A9.78 9.78 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+        Falar com Advogado
+      </a>
+      <a href="#areas" class="btn btn-ghost">Ver Áreas de Atuação</a>
+    </div>
+
+    <div class="hero-trust fade-up delay-4">
+      <svg class="hero-trust-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Sigilo absoluto · Atendimento em 24h · OAB/SP registrado</span>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-up delay-2">
+    <div class="hero-image-wrap">
+      <div class="hero-image-accent" aria-hidden="true"></div>
+      <div class="hero-image-placeholder" aria-label="Foto do Dr. Ricardo Monteiro">
+        <img src="prof1.webp" alt="Dr. Ricardo Monteiro, advogado criminalista" width="460" height="600" loading="eager" />
+      </div>
+
+      <!-- Floating badges -->
+      <div class="hero-badge" aria-label="+15 anos de experiência">
+        <strong>+15</strong>
+        <span>Anos de<br/>Experiência</span>
+      </div>
+      <div class="hero-badge-2" aria-label="OAB Registrado">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <strong>OAB Registrado</strong>
+          <span>São Paulo · SP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative leaves -->
+    <svg class="leaf leaf-1" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M60 170 Q-20 100 20 20 Q60 -20 100 20 Q140 60 60 170Z" fill="rgba(201,135,42,0.18)" stroke="rgba(201,135,42,0.3)" stroke-width="1"/>
+      <path d="M60 170 Q60 90 20 20" stroke="rgba(201,135,42,0.25)" stroke-width="1" fill="none"/>
+    </svg>
+    <svg class="leaf leaf-2" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M60 170 Q-20 100 20 20 Q60 -20 100 20 Q140 60 60 170Z" fill="rgba(201,135,42,0.12)" stroke="rgba(201,135,42,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+
+</section>
+
+
+<!-- ─── AREAS ─────────────────────────────────────────── -->
+<section class="areas" id="areas" aria-labelledby="areas-heading">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Área de Atuação</div>
+      <h2 id="areas-heading">Especialista em <span class="gold">Diversas Áreas</span></h2>
+      <p>Defesa técnica e estratégica em todas as fases do processo criminal, do flagrante à instância superior.</p>
+    </div>
+
+    <div class="areas-grid" role="list">
+
+      <article class="area-card" role="listitem">
+        <div class="area-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Delegacia de Polícia</h3>
+        <p>Orientação técnica desde o primeiro contato com a autoridade policial. Garantimos que seus direitos sejam integralmente respeitados durante o inquérito, em todas as etapas.</p>
+      </article>
+
+      <article class="area-card" role="listitem">
+        <div class="area-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3>Processos Criminais</h3>
+        <p>Atuação estratégica e personalizada em todas as fases do processo penal. Defesa sólida com foco em resultados concretos, garantindo o contraditório e a ampla defesa.</p>
+      </article>
+
+      <article class="area-card" role="listitem">
+        <div class="area-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Cumprimento de Pena</h3>
+        <p>Assistência jurídica especializada na execução penal. Asseguramos seus direitos durante o cumprimento de pena, incluindo progressão de regime e condições dignas.</p>
+      </article>
+
+      <article class="area-card" role="listitem">
+        <div class="area-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M9 21V7l3-4 3 4v14M5 21V11l4-2M19 21V11l-4-2"/></svg>
+        </div>
+        <h3>Tribunais Superiores</h3>
+        <p>Defesa qualificada em STJ e STF, com profundo domínio em recursos especiais, habeas corpus e revisão de decisões. Excelência jurídica nas mais altas instâncias do país.</p>
+      </article>
+
+    </div>
+
+    <div class="areas-cta">
+      <a href="#contato" class="btn btn-primary" style="margin-top:1rem">
+        Consultar Agora
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FLOAT DIVIDER 1: between Areas and Diferenciais ── -->
+<div class="float-divider" aria-hidden="true">
+  <!-- Scales: very far, biggest, most blurred -->
+  <div class="fi" style="top:-72px;left:3%;opacity:.05;filter:blur(6px);animation:fiD 11s ease-in-out infinite 0s">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="6" x2="22" y2="6"/>
+      <path d="M5 6L2 15h6L5 6z"/><path d="M19 6l-3 9h6l-3-9z"/>
+      <line x1="3" y1="22" x2="21" y2="22"/>
+    </svg>
+  </div>
+  <!-- § paragraph: mid distance -->
+  <div class="fi" style="top:-32px;left:16%;opacity:.10;filter:blur(2px);animation:fiA 7.5s ease-in-out infinite .7s">
+    <span style="font-family:var(--font-head);font-size:58px;line-height:1;color:var(--gold)">§</span>
+  </div>
+  <!-- Shield: close, small, sharp -->
+  <div class="fi" style="top:-48px;left:36%;opacity:.08;filter:blur(1.5px);animation:fiB 8.5s ease-in-out infinite 1.6s">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+  </div>
+  <!-- Book: far right, large, very blurred -->
+  <div class="fi" style="top:-62px;right:22%;opacity:.06;filter:blur(5px);animation:fiC 10s ease-in-out infinite 2.4s">
+    <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+    </svg>
+  </div>
+  <!-- Columns: right, medium -->
+  <div class="fi" style="top:-28px;right:9%;opacity:.09;filter:blur(2.5px);animation:fiA 6.5s ease-in-out infinite .3s">
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="2" y="20" width="20" height="2" rx="1"/><rect x="2" y="2" width="20" height="2" rx="1"/>
+      <line x1="6"  y1="4" x2="6"  y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+      <line x1="18" y1="4" x2="18" y2="20"/>
+    </svg>
+  </div>
+  <!-- Star: right-center, small, crisp -->
+  <div class="fi" style="top:-44px;right:40%;opacity:.12;filter:blur(.8px);animation:fiB 5.5s ease-in-out infinite 3.1s">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ─── DIFERENCIAIS ──────────────────────────────────── -->
+<section class="diferenciais" aria-labelledby="dif-heading">
+  <div class="container">
+    <div class="dif-inner">
+
+      <div class="dif-visual">
+        <div class="dif-glow"       aria-hidden="true"></div>
+        <div class="dif-shadow-el"  aria-hidden="true"></div>
+        <img src="martelo.webp" alt="Martelo da Justiça" width="340" height="440" loading="lazy" />
+      </div>
+
+      <div class="dif-content">
+        <div class="tag">Nossos Diferenciais</div>
+        <h2 id="dif-heading">Por que confiar <span class="gold">na nossa defesa?</span></h2>
+        <p>Cada caso é único. Combinamos excelência técnica com atenção humanizada para construir a defesa mais sólida possível — da delegacia ao tribunal superior.</p>
+
+        <div class="dif-grid">
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Atendimento em 24h</h4>
+              <p>Respondemos sua consulta em até 24 horas, inclusive fins de semana e feriados.</p>
+            </div>
+          </div>
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div>
+              <h4>Sigilo Total</h4>
+              <p>Todas as informações são tratadas com absoluta confidencialidade e ética profissional.</p>
+            </div>
+          </div>
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div>
+              <h4>OAB Regularizado</h4>
+              <p>Escritório devidamente inscrito e em situação regular perante a OAB/SP.</p>
+            </div>
+          </div>
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+            </div>
+            <div>
+              <h4>Defesa Personalizada</h4>
+              <p>Estratégia jurídica desenvolvida individualmente para cada caso e cliente.</p>
+            </div>
+          </div>
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <h4>Resultados Comprovados</h4>
+              <p>Mais de 1.000 processos executados com histórico sólido de resultados favoráveis.</p>
+            </div>
+          </div>
+
+          <div class="dif-item">
+            <div class="dif-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <div>
+              <h4>Transparência Total</h4>
+              <p>Acompanhamento completo de todas as fases do processo com comunicação clara.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FLOAT DIVIDER 2: between Diferenciais and About ── -->
+<div class="float-divider" aria-hidden="true">
+  <!-- Paragraph §: left, large, blurred -->
+  <div class="fi" style="top:-58px;left:6%;opacity:.06;filter:blur(5px);animation:fiC 9.5s ease-in-out infinite 0.5s">
+    <span style="font-family:var(--font-head);font-size:72px;line-height:1;color:var(--gold)">§</span>
+  </div>
+  <!-- Shield: left-center, crisp -->
+  <div class="fi" style="top:-35px;left:24%;opacity:.09;filter:blur(1.5px);animation:fiA 7s ease-in-out infinite 1.2s">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+  </div>
+  <!-- Scales: center, medium blur -->
+  <div class="fi" style="top:-50px;left:46%;opacity:.07;filter:blur(3px);animation:fiD 8s ease-in-out infinite 2s">
+    <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="6" x2="22" y2="6"/>
+      <path d="M5 6L2 15h6L5 6z"/><path d="M19 6l-3 9h6l-3-9z"/>
+      <line x1="3" y1="22" x2="21" y2="22"/>
+    </svg>
+  </div>
+  <!-- Book: right, very blurred -->
+  <div class="fi" style="top:-65px;right:15%;opacity:.05;filter:blur(6px);animation:fiB 12s ease-in-out infinite 0s">
+    <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9">
+      <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+    </svg>
+  </div>
+  <!-- Star: right side, sharp small -->
+  <div class="fi" style="top:-38px;right:5%;opacity:.11;filter:blur(.9px);animation:fiA 5s ease-in-out infinite 2.8s">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ─── ABOUT ─────────────────────────────────────────── -->
+<section class="about" id="sobre" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-inner">
+
+      <div class="about-visual">
+        <div class="about-image-accent" aria-hidden="true"></div>
+        <div class="about-image" aria-label="Dr. Ricardo Monteiro em seu escritório">
+          <img src="2.webp" alt="Dr. Ricardo Monteiro, advogado criminalista, em seu escritório" width="480" height="640" loading="lazy" />
+          <div class="about-frame-gold" style="position:relative;z-index:1">
+            <strong>Dr. Ricardo Monteiro</strong>
+            <span>OAB/SP · Direito Penal</span>
+            <p class="about-sub">Pós-graduado em Ciências Criminais — USP</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="tag">Sobre</div>
+        <h2 id="about-heading">Quem é <span class="gold">Dr. Ricardo Monteiro</span></h2>
+
+        <p>Dr. Ricardo Monteiro é advogado especializado em Direito Penal, formado pela Faculdade de Direito da Universidade de São Paulo (USP). Pós-graduado em Ciências Criminais, possui sólida formação teórica e prática adquirida ao longo de mais de 15 anos de atuação ininterrupta.</p>
+
+        <p>Com ampla experiência em processos criminais de alta complexidade e defesa em tribunais superiores, Ricardo é reconhecido pela abordagem personalizada, ética e estratégica. Ele trabalha para oferecer soluções jurídicas eficazes, atendendo as necessidades de cada cliente com dedicação e excelência.</p>
+
+        <div class="stats-grid" role="list" aria-label="Números da carreira">
+          <div class="stat" role="listitem">
+            <strong>+300</strong>
+            <span>Clientes Atendidos</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>+570</strong>
+            <span>Contratos Fechados</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>+1000</strong>
+            <span>Processos Executados</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/5511999999999" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.097.542 4.073 1.491 5.793L0 24l6.36-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.791 9.791 0 01-4.988-1.364l-.357-.212-3.778.872.936-3.676-.233-.378A9.78 9.78 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+          Falar com Advogado
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLOAT DIVIDER 3: between About and Contact ─────── -->
+<div class="float-divider" aria-hidden="true">
+  <!-- Columns: far left, very blurred -->
+  <div class="fi" style="top:-60px;left:2%;opacity:.05;filter:blur(6px);animation:fiB 10s ease-in-out infinite 0s">
+    <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <rect x="2" y="20" width="20" height="2" rx="1"/><rect x="2" y="2" width="20" height="2" rx="1"/>
+      <line x1="6"  y1="4" x2="6"  y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+      <line x1="18" y1="4" x2="18" y2="20"/>
+    </svg>
+  </div>
+  <!-- § paragraph: left-center, medium -->
+  <div class="fi" style="top:-28px;left:20%;opacity:.09;filter:blur(2px);animation:fiD 7s ease-in-out infinite 1.4s">
+    <span style="font-family:var(--font-head);font-size:52px;line-height:1;color:var(--gold)">§</span>
+  </div>
+  <!-- Shield with check: center, slight blur -->
+  <div class="fi" style="top:-50px;left:48%;opacity:.07;filter:blur(3px);animation:fiA 9s ease-in-out infinite .6s">
+    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+  </div>
+  <!-- Star: right-center, crisp small -->
+  <div class="fi" style="top:-36px;right:28%;opacity:.12;filter:blur(.7px);animation:fiB 5s ease-in-out infinite 3.5s">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/>
+    </svg>
+  </div>
+  <!-- Scales: far right, large blurred -->
+  <div class="fi" style="top:-68px;right:4%;opacity:.05;filter:blur(5.5px);animation:fiC 13s ease-in-out infinite 1s">
+    <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9">
+      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="6" x2="22" y2="6"/>
+      <path d="M5 6L2 15h6L5 6z"/><path d="M19 6l-3 9h6l-3-9z"/>
+      <line x1="3" y1="22" x2="21" y2="22"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ─── CONTACT ───────────────────────────────────────── -->
+<section class="contact" id="contato" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-inner">
+
+      <div class="contact-info">
+        <div class="tag">Contato</div>
+        <h2 id="contact-heading">Como podemos <span class="gold">ajudar na sua defesa?</span></h2>
+        <p>Preencha o formulário e entraremos em contato o mais rápido possível para entender sua situação. Sigilo absoluto garantido.</p>
+
+        <div class="contact-image" aria-label="Balança da Justiça — símbolo do direito">
+          <img src="justica.webp" alt="Balança da Justiça" width="500" height="500" loading="lazy" style="width:72%;height:auto;object-fit:contain;filter:drop-shadow(0 0 28px rgba(201,135,42,.25))"/>
+        </div>
+      </div>
+
+      <div>
+        <form class="form" action="#" method="post" novalidate aria-label="Formulário de contato">
+          <div class="form-group">
+            <label for="nome">Nome Completo <span aria-label="obrigatório">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required autocomplete="name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefone">Telefone / WhatsApp <span aria-label="obrigatório">*</span></label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail <span aria-label="obrigatório">*</span></label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="assunto">Assunto <span aria-label="obrigatório">*</span></label>
+            <select id="assunto" name="assunto" required>
+              <option value="" disabled selected>Selecione o tipo de caso</option>
+              <option value="delegacia">Atendimento em Delegacia</option>
+              <option value="processo">Processo Criminal</option>
+              <option value="cumprimento">Cumprimento de Pena</option>
+              <option value="tribunal">Tribunais Superiores</option>
+              <option value="habeas">Habeas Corpus</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem <span aria-label="obrigatório">*</span></label>
+            <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente sua situação para que possamos ajudá-lo da melhor forma..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            Enviar Mensagem
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="Página inicial">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="8" y1="20" x2="32" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="logo-text">
+            <strong>Ricardo Monteiro</strong>
+            <span>Advocacia Criminal</span>
+          </div>
+        </a>
+        <p>Defesa criminal estratégica e humanizada. Atuação em São Paulo e em todo o território nacional, nas mais altas instâncias.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul class="footer-links" role="list">
+          <li><a href="#areas">Áreas de Atuação</a></li>
+          <li><a href="#sobre">Sobre o Dr. Ricardo</a></li>
+          <li><a href="#contato">Fale Conosco</a></li>
+          <li><a href="https://wa.me/5511999999999">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>contato@ricardoadvocacia.com.br</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.92a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>(11) 9 9236-5678</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Av. Paulista, 1000 · Sala 205<br/>São Paulo — SP</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Dr. Ricardo Monteiro · 2024 — Todos os direitos reservados · OAB/SP</p>
+      <div class="social-links" aria-label="Redes sociais">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://wa.me/5511999999999" class="social-link" aria-label="WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.097.542 4.073 1.491 5.793L0 24l6.36-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.791 9.791 0 01-4.988-1.364l-.357-.212-3.778.872.936-3.676-.233-.378A9.78 9.78 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+</main>
+
+
+<!-- ─── Scripts ──────────────────────────────────────── -->
+<script>
+  /* Mobile menu */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+
+  /* Smooth nav shrink on scroll */
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '.6rem 0' : '1rem 0';
+  }, { passive: true });
+
+  /* Intersection Observer for fade-up on cards */
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.area-card, .stat').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = `opacity .5s ease ${i * 0.08}s, transform .5s ease ${i * 0.08}s`;
+      observer.observe(el);
+    });
+  }
+
+  /* Counter animation for stats */
+  function animateCounter(el, target, suffix) {
+    let current = 0;
+    const step = target / 50;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = '+' + Math.floor(current) + (suffix || '');
+    }, 30);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const stats = entry.target.querySelectorAll('.stat strong');
+        stats.forEach(stat => {
+          const val = parseInt(stat.textContent.replace(/\D/g, ''));
+          animateCounter(stat, val, '');
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsGrid = document.querySelector('.stats-grid');
+  if (statsGrid) statsObserver.observe(statsGrid);
+
+  /* Form submit feedback */
+  document.querySelector('.form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = 'Mensagem Enviada ✓';
+    btn.style.background = '#2d6a4f';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg> Enviar Mensagem';
+      btn.style.background = '';
+      btn.disabled = false;
+      this.reset();
+    }, 3500);
+  });
+</script>
+
+</body>
+</html>
